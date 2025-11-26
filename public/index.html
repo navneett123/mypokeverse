@@ -1,0 +1,85 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PokeVerse — Battle Arena (v2.1)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">PokeVerse</div>
+    <div class="controls">
+      <select id="page-size" class="btn">
+        <option value="24">24 / page</option>
+        <option value="60" selected>60 / page</option>
+        <option value="120">120 / page</option>
+      </select>
+      <button id="btn-prev" class="btn btn-ghost" disabled>⟨ Prev</button>
+      <button id="btn-next" class="btn btn-ghost" disabled>Next ⟩</button>
+      <span id="page-indicator" class="muted"></span>
+      <button id="btn-randomize" class="btn">Shuffle</button>
+      <button id="btn-clear" class="btn">Clear Picks</button>
+      <button id="btn-battle" class="btn btn-primary">Battle!</button>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <section class="panel">
+      <h2>Pokémon Roster</h2>
+      <div id="filters" class="filters">
+        <label>Type:
+          <select id="type-filter">
+            <option value="">All</option>
+            <option>fire</option><option>water</option><option>grass</option>
+            <option>electric</option><option>ground</option><option>rock</option>
+            <option>flying</option><option>ice</option><option>dragon</option>
+            <option>psychic</option><option>ghost</option><option>dark</option>
+            <option>fairy</option><option>poison</option><option>normal</option>
+            <option>steel</option><option>bug</option><option>fighting</option>
+          </select>
+        </label>
+        <label>Search:
+          <input id="search" placeholder="e.g., pika..." />
+        </label>
+      </div>
+      <div id="card-grid" class="grid"></div>
+    </section>
+
+    <section class="panel arena">
+      <h2>Battlefield</h2>
+      <p class="hint">Pick <b>2</b> (min) up to <b>all</b> Pokémon and press <b>Battle!</b></p>
+      <div id="selected" class="selected"></div>
+
+      <div class="weights">
+        <h3>Scoring Weights</h3>
+        <div class="sliders">
+          <label>Attack <input type="range" min="0" max="3" step="0.1" value="1.2" id="w-atk"><span id="w-atk-v">1.2</span></label>
+          <label>Defense <input type="range" min="0" max="3" step="0.1" value="1.0" id="w-def"><span id="w-def-v">1.0</span></label>
+          <label>Speed <input type="range" min="0" max="3" step="0.1" value="1.0" id="w-spe"><span id="w-spe-v">1.0</span></label>
+          <label>HP <input type="range" min="0" max="3" step="0.1" value="0.8" id="w-hp"><span id="w-hp-v">0.8</span></label>
+          <label>Type Effect <input type="range" min="0" max="3" step="0.1" value="1.5" id="w-type"><span id="w-type-v">1.5</span></label>
+          <label>Luck (crit) <input type="range" min="0" max="2" step="0.1" value="0.4" id="w-rng"><span id="w-rng-v">0.4</span></label>
+        </div>
+      </div>
+
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Battle Results</h3>
+      <div id="results"></div>
+      <button id="modal-close" class="btn btn-primary">Close</button>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>Made for fun. Not affiliated with Nintendo/Game Freak.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

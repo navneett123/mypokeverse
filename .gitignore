@@ -1,0 +1,43 @@
+# Node dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Build artifacts
+dist/
+build/
+coverage/
+tmp/
+*.log
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak
+
+# IDE folders
+.vscode/
+.idea/
+*.iml
+
+# Docker artifacts
+*.tar
+*.zip
+.dockerignore
+
+# GitHub / CI artifacts
+.github/
+*.workflow.log
+
+# Local test data
+*.sqlite
+*.db
